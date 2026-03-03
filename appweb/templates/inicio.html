@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Hub Elite | {{ user.username }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Roboto:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4b2b;
+            --accent: #00d2ff;
+            --bg: #080808;
+            --card: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Navbar estilo Cristal */
+        header {
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0; width: 84%; z-index: 1000;
+            border-bottom: 1px solid rgba(255, 75, 43, 0.3);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .user-panel {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .welcome-text { font-size: 14px; opacity: 0.8; }
+        .btn-logout {
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-logout:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--primary); }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 100px;
+            display: flex;
+            padding: 60px 8%;
+            align-items: center;
+            gap: 50px;
+            min-height: 70vh;
+        }
+
+        .hero-text { flex: 1; }
+        .hero-text h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 65px;
+            margin: 0;
+            line-height: 1.1;
+        }
+        .hero-text h1 span {
+            display: block;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Contenedor de Video Mejorado */
+        .video-container {
+            flex: 1.2;
+            position: relative;
+            border-radius: 20px;
+            padding: 10px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            box-shadow: 0 0 40px rgba(255, 75, 43, 0.3);
+        }
+
+        .video-box {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .video-box iframe { width: 100%; height: 100%; display: none; border: none; }
+
+        /* Tarjetas de Juegos (Grid) */
+        .section-title { padding-left: 8%; font-family: 'Orbitron', sans-serif; font-size: 28px; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 30px 8% 60px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: grayscale(30%);
+            transition: 0.4s;
+        }
+        .card:hover img { filter: grayscale(0%); }
+
+        .card-info { padding: 20px; text-align: center; }
+        .card-info h3 { margin: 0; font-family: 'Orbitron', sans-serif; font-size: 16px; }
+
+        /* Animación de entrada */
+        .fade-in {
+            animation: fadeIn 1.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">GAMING HUB</div>
+    <div class="user-panel">
+        <span class="welcome-text">SESIÓN: <strong>{{ user.username|upper }}</strong></span>
+        <a href="/admin/logout/" class="btn-logout">SALIR</a>
+    </div>
+</header>
+
+<div class="hero fade-in">
+    <div class="hero-text">
+        <h1>JUEGOS<br><span>PARA PC</span></h1>
+        <p style="font-size: 18px; opacity: 0.7; max-width: 450px;">
+            Bienvenido, {{ user.username }}. Estás conectado a la red central de Gaming Hub. Explora los últimos lanzamientos.
+        </p>
+    </div>
+
+    <div class="video-container">
+        <div class="video-box" onclick="playVideo()">
+            <div id="play-ui" style="text-align:center;">
+                <div style="font-size: 60px; color: var(--primary);">▶</div>
+                <p style="font-weight: bold; letter-spacing: 2px;">VER TRAILER OFICIAL</p>
+            </div>
+            <iframe id="main-video" src="https://www.youtube.com/embed/SgPXBeNewV4?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+<h2 class="section-title fade-in">DESTACADOS</h2>
+
+<div class="grid fade-in">
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=80" alt="Action">
+        <div class="card-info"><h3>BATTLEFIELD 2042</h3></div>
+    </div>
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=500&q=80" alt="Soccer">
+        <div class="card-info"><h3>EA SPORTS FC 25</h3></div>
+    </div>
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1605898835373-02f74bc93e36?auto=format&fit=crop&w=500&q=80" alt="Sims">
+        <div class="card-info"><h3>THE SIMS 4</h3></div>
+    </div>
+</div>
+
+<script>
+    function playVideo() {
+        document.getElementById('main-video').style.display = 'block';
+        document.getElementById('play-ui').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
